@@ -27,7 +27,7 @@ No location labels or dedication captions appear on the individual paintings; th
 ## Navigation
 
 - **Keep walking →** advances to the next painting.
-- **←** goes to the previous painting. From the first painting, it returns to the gallery's opening card.
+- **←** goes to the previous painting. The capybaras turn around and walk left to retrace their steps; from the first painting, this returns to the gallery's opening card. **Keep walking →** uses the original rightward movement. Both directions reuse the same sprite sheet.
 - **Home icon** at the top right of the gallery returns to the original sealed envelope and lets visitors replay the opening animation.
 - At the ending, **← Back to gallery** returns to the last painting and **⌂ Start over** returns to the envelope.
 - Keyboard left/right arrows navigate the gallery; left arrow also returns from the ending to the last painting.
