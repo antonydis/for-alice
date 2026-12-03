@@ -259,14 +259,14 @@ function landscape() {
 function diaryIntroCard() {
   return '<div class="gallery-note"><div class="gallery-note-card">' +
     '<div class="gallery-note-kicker">Our little gallery</div>' +
-    '<p class="gallery-note-text">Here is our little diary of moments together.</p>' +
+    '<p class="gallery-note-text">Here is our diary of moments together.</p>' +
     '<span class="gallery-note-heart" aria-hidden="true">♡</span>' +
     '</div></div>';
 }
 function updateGallery(){
   if(current === -1){
     painting.innerHTML=diaryIntroCard();
-    painting.setAttribute('aria-label','Here is our little diary of moments together.');
+    painting.setAttribute('aria-label','Here is our diary of moments together.');
     count.textContent='♡';
     steps.innerHTML=memories.map(()=>'<span class="step"></span>').join('');
     backButton.disabled=true;
@@ -306,7 +306,10 @@ async function begin(){
   busy=true;
   document.getElementById('begin').disabled=true;
   document.getElementById('envelope').classList.add('opening');
-  if(!reduced)await pause(950);
+  // The envelope opens and dissolves straight into the capybaras' meeting.
+  // Never reveal an empty letter page between scenes.
+  views.intro.classList.add('departing');
+  if(!reduced)await pause(620);
   show('meeting');
   if(!reduced)await pause(2600);
   current=-1;
