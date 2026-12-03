@@ -76,8 +76,7 @@ button:disabled{cursor:default;opacity:.45}
 .walk-duo{position:absolute;bottom:28px;left:8%;width:156px;height:91px;z-index:3;filter:drop-shadow(0 7px 3px #987e783b)}
 .walk-duo svg{width:100%;height:100%;display:block}
 .gallery.changing.walking-forward .walk-duo{animation:museum-stroll-forward .78s ease-in-out both}
-.gallery.changing.walking-back .walk-duo{animation:museum-stroll-back .78s ease-in-out both}
-.gallery.walking-back .walking-sprite{transform:scaleX(-1)}
+/* When returning to a previous painting, hold the characters still. */
 .gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(18px,5vw,40px) 20px;min-height:90px;background:#fff8f4}
 .back{width:54px;height:52px;border:1px solid #e2cbc6;background:#fff8f0;border-radius:999px;color:#886975;font-size:24px}
 .steps{display:flex;gap:5px;align-items:center;flex:1;justify-content:center}
@@ -103,12 +102,7 @@ button:disabled{cursor:default;opacity:.45}
   65%{transform:translateX(80px)}
   100%{transform:translateX(110px)}
 }
-@keyframes museum-stroll-back{
-  0%{transform:translateX(110px)}
-  30%{transform:translateX(80px) translateY(-3px)}
-  65%{transform:translateX(35px)}
-  100%{transform:translateX(0)}
-}
+
 @media(max-width:520px){
   .view{min-height:calc(100dvh - 20px);border-radius:25px}
   .envelope{width:92%}
@@ -154,7 +148,7 @@ button:disabled{cursor:default;opacity:.45}
   background-repeat:no-repeat;background-size:200% 200%;background-position:0% 0%;
   animation:walk-poses .8s steps(1,end) infinite;animation-play-state:paused
 }
-.gallery.changing .walking-sprite{animation-play-state:running}
+.gallery.changing.walking-forward .walking-sprite{animation-play-state:running}
 @keyframes walk-poses{
   0%,24.99%{background-position:0% 0%}
   25%,49.99%{background-position:100% 0%}
@@ -198,7 +192,7 @@ button:disabled{cursor:default;opacity:.45}
 }
 
 /* Small, tactile navigation inspired by the letter's ink and paper. */
-.gallery-header .letter-home{position:absolute;right:clamp(14px,4vw,25px);top:14px;z-index:5}
+.gallery-header .letter-home{position:absolute;left:clamp(12px,3vw,20px);right:auto;top:14px;z-index:5;opacity:.72}
 .letter-home{display:grid;place-items:center;width:39px;height:39px;padding:9px;border-radius:50%;background:#fff9f3e8;border:1px solid #dec5c3;color:#8f7380;box-shadow:0 3px 8px #b78c8c20;transition:transform .2s,background .2s}
 .letter-home:hover{transform:translateY(-2px);background:#fff}
 .letter-home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -208,7 +202,7 @@ button:disabled{cursor:default;opacity:.45}
 .ending-nav-button--home{border-color:#d9bee0;color:#8b67a4;background:#f8effb}
 .ending-nav-button span{font:22px/1 "Patrick Hand",cursive}
 @media(max-width:520px){
-  .gallery-header .letter-home{top:8px;right:12px;width:36px;height:36px;padding:8px}
+  .gallery-header .letter-home{top:8px;left:12px;right:auto;width:32px;height:32px;padding:7px;opacity:.7}
   .ending-nav{gap:8px}
   .ending-nav-button{font-size:12px;min-height:42px;padding:8px 13px}
 }
