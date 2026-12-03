@@ -1,41 +1,60 @@
 # For Alice ♡
 
-An interactive, mobile-first diary of shared moments for Alice, made by Antony.
+An interactive, mobile-first diary of shared memories made for Alice by Antony. What began as a letter for our first month together is now a growing little art gallery.
+
+**Live website:** https://antonydis.github.io/for-alice/
 
 ## The experience
 
-1. A centered envelope: **To Alice · from Antony**. Nothing moves until **Begin** is tapped.
-2. Two illustrated capybaras (his blue scarf, her violet bow) approach, bump noses and share a tiny kiss.
-3. A miniature art museum: tap **Keep walking →** to watch the capybaras walk together to the next framed memory.
-4. Eight paintings, without labels or generic captions: soccer, hike, cinema, Chinese food and ramen, birthday with arepas and empanadas, dancing, the Coaticook lookout, and decorating a Christmas tree together.
-5. A sunset with a short personal message in Spanish and Chinese.
+1. **The envelope.** A soft pink envelope addressed to Alice. Tap **Begin ♡** to open it; the envelope fades into the next scene without an empty letter screen.
+2. **The first encounter.** Two illustrated capybaras in blue and violet knitwear approach each other and share a little kiss.
+3. **The gallery.** The opening artwork reads *Our little gallery — Here is our diary of moments together.* Tap **Start our diary** to begin. Each subsequent painting is a watercolor illustration, with the capybaras walking together between frames.
+4. **The ending.** A mountain-sunset illustration looking toward a future trip to Brazil, followed by a short English message and a Spanish-Chinese sign-off.
 
-The art gallery deliberately uses custom inline SVG illustrations, so every frame has a built-in scene and no image links can break. The story has no music, tracking, accounts or backend.
+### The eight paintings (in order)
 
-## Publishing on GitHub Pages
+1. Football at the stadium
+2. Autumn hiking
+3. Cinema
+4. Ramen and Chinese desserts
+5. Birthday with arepas and empanadas
+6. Dancing together
+7. Coaticook observation tower
+8. Decorating the Christmas tree together
 
-From the GitHub repository, open **Settings → Pages** and set:
+No location labels or dedication captions appear on the individual paintings; the memories speak through the artwork.
 
-- Source: **Deploy from a branch**
-- Branch: **main**
-- Folder: **/ (root)**
+## Navigation
 
-Save. Then visit: **https://antonydis.github.io/for-alice/**
+- **Keep walking →** advances to the next painting.
+- **←** goes to the previous painting. From the first painting, it returns to the gallery's opening card.
+- **Home icon** at the top right of the gallery returns to the original sealed envelope and lets visitors replay the opening animation.
+- At the ending, **← Back to gallery** returns to the last painting and **⌂ Start over** returns to the envelope.
+- Keyboard left/right arrows navigate the gallery; left arrow also returns from the ending to the last painting.
 
-The website is public if Pages is enabled; do not add private photos or sensitive information. The letter is designed to work on phones, with touch and keyboard controls and reduced-motion support.
+The layout works on mobile and desktop and honors reduced-motion preferences.
 
-## Project files
+## Project structure
 
-- \`index.html\` — four screens: envelope, meeting, gallery and ending
-- \`styles.css\` — responsive styles and animations
-- \`app.js\` — capybara drawings, seven watercolor scenes, navigation, animation timing
+| File or folder | Purpose |
+| --- | --- |
+| `index.html` | Four views: envelope, meeting, gallery and ending; navigation controls and final text |
+| `styles.css` | Responsive layouts, envelope, museum, animations, accessible focus states and navigation |
+| `app.js` | Gallery sequence, scene transitions, home/back navigation and artwork loading |
+| `assets/` | Original watercolor postcards, transparent capybara characters, walking sprite and ending image |
 
-## Edit the story
+All illustrations used in the gallery are local WebP files inside `assets/`; the ending uses `assets/ending-option-2.webp`. JavaScript also contains earlier SVG drawing helpers that are no longer the primary gallery art.
 
-The array \`memories\` in \`app.js\` controls scene order. Each art function (\`soccer\`, \`hike\`, \`cinema\`, \`ramen\`, \`birthday\`, \`dance\`) draws a painting. The final message is in \`index.html\`.
+## Adding memories
 
-Made with plain HTML, CSS, JavaScript and SVG. No build step required.
+1. Export the new illustration in WebP format and put it under `assets/` (for example, `assets/new-memory.webp`).
+2. Add its filename stem (`new-memory`) to the `memories` array in `app.js` at the desired chronological position.
+3. Add a matching accessible description to the `descriptions` array, keeping both arrays in the same order.
 
-## Updated illustrated gallery
+The count, progress dots, and next/back navigation adapt automatically to the number of memories. To change the closing note, edit the `ending-copy` section in `index.html`.
 
-The six framed memories now use the original watercolor-style WebP postcards stored in `assets/`, not the earlier prototype SVG scenes. The two introductory capybaras are separate transparent illustrated assets, and the walking duo is a four-frame transparent sprite sheet. No labels or dedication captions appear on each framed memory.
+## Deployment and privacy
+
+This is a static HTML/CSS/JavaScript website with no build system, accounts, analytics, music, or backend. GitHub Pages deploys from **main** → **/(root)**. Updates to `main` are published automatically.
+
+The current GitHub Pages site is public. Avoid uploading private information or photos you do not wish to make public.
