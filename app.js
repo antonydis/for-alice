@@ -13,9 +13,9 @@ const steps = document.getElementById('steps');
 const nextButton = document.getElementById('next');
 const backButton = document.getElementById('back');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const memories = ['stadium','hike','cinema','ramen','birthday','dance','coaticook'];
+const memories = ['stadium','hike','cinema','ramen','birthday','dance','coaticook','christmas-tree'];
 const paintingSources = memories.map(scene => './assets/' + scene + '.webp');
-// The seven watercolor postcards are real image assets, not placeholder SVGs.
+// The eight watercolor postcards are real image assets, not placeholder SVGs.
 paintingSources.forEach(src => { const image = new Image(); image.src = src; });
 const descriptions = [
   'Two capybaras in the stands at a soccer match.',
@@ -24,7 +24,8 @@ const descriptions = [
   'Two capybaras enjoying ramen and Chinese pastries.',
   'Two capybaras celebrating a birthday with arepas and empanadas.',
   'Two capybaras dancing together in a studio.',
-  'Antony in a blue sweater embraces Alice in pink at the top of the Coaticook lookout above the gorge.'
+  'Antony in a blue sweater embraces Alice in pink at the top of the Coaticook lookout above the gorge.',
+  'Antony and Alice decorate their Christmas tree together in a cozy living room with red ornaments and warm lights.'
 ];
 let current = -1;
 let busy = false;

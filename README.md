@@ -1,13 +1,13 @@
 # For Alice ♡
 
-An interactive, mobile-first letter for Alice, made by Antony to celebrate a month of getting to know each other.
+An interactive, mobile-first diary of shared moments for Alice, made by Antony.
 
 ## The experience
 
 1. A centered envelope: **To Alice · from Antony**. Nothing moves until **Begin** is tapped.
 2. Two illustrated capybaras (his blue scarf, her violet bow) approach, bump noses and share a tiny kiss.
 3. A miniature art museum: tap **Keep walking →** to watch the capybaras walk together to the next framed memory.
-4. Seven paintings, without labels or generic captions: soccer, hike, cinema, Chinese food and ramen, birthday with arepas and empanadas, dancing, and the Coaticook lookout.
+4. Eight paintings, without labels or generic captions: soccer, hike, cinema, Chinese food and ramen, birthday with arepas and empanadas, dancing, the Coaticook lookout, and decorating a Christmas tree together.
 5. A sunset with a short personal message in Spanish and Chinese.
 
 The art gallery deliberately uses custom inline SVG illustrations, so every frame has a built-in scene and no image links can break. The story has no music, tracking, accounts or backend.
