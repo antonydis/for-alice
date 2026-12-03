@@ -182,3 +182,19 @@ button:disabled{cursor:default;opacity:.45}
 @media(prefers-reduced-motion:reduce){
   .intro.departing .envelope,.intro.departing #begin,.meeting:not(.hidden){animation:none!important}
 }
+
+/* Small, tactile navigation inspired by the letter's ink and paper. */
+.gallery-header .letter-home{position:absolute;right:clamp(14px,4vw,25px);top:14px;z-index:5}
+.letter-home{display:grid;place-items:center;width:39px;height:39px;padding:9px;border-radius:50%;background:#fff9f3e8;border:1px solid #dec5c3;color:#8f7380;box-shadow:0 3px 8px #b78c8c20;transition:transform .2s,background .2s}
+.letter-home:hover{transform:translateY(-2px);background:#fff}
+.letter-home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ending-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;margin-top:clamp(4px,2vw,13px)}
+.ending-nav-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;padding:9px 17px;border-radius:999px;border:1px solid #e6cacb;background:#fffaf5;color:#826873;box-shadow:0 3px 8px #a87d8a13;font-size:12px;font-weight:600;transition:transform .2s,background .2s}
+.ending-nav-button:hover{transform:translateY(-2px);background:#fff}
+.ending-nav-button--home{border-color:#d9bee0;color:#8b67a4;background:#f8effb}
+.ending-nav-button span{font:22px/1 "Patrick Hand",cursive}
+@media(max-width:520px){
+  .gallery-header .letter-home{top:8px;right:12px;width:36px;height:36px;padding:8px}
+  .ending-nav{gap:8px}
+  .ending-nav-button{font-size:12px;min-height:42px;padding:8px 13px}
+}
