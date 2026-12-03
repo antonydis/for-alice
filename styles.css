@@ -75,7 +75,9 @@ button:disabled{cursor:default;opacity:.45}
 .floor-path{position:absolute;inset:15px 0 0;width:100%;height:80px}
 .walk-duo{position:absolute;bottom:28px;left:8%;width:156px;height:91px;z-index:3;filter:drop-shadow(0 7px 3px #987e783b)}
 .walk-duo svg{width:100%;height:100%;display:block}
-.gallery.changing .walk-duo{animation:museum-stroll .9s ease-in-out}
+.gallery.changing.walking-forward .walk-duo{animation:museum-stroll-forward .78s ease-in-out both}
+.gallery.changing.walking-back .walk-duo{animation:museum-stroll-back .78s ease-in-out both}
+.gallery.walking-back .walking-sprite{transform:scaleX(-1)}
 .gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(18px,5vw,40px) 20px;min-height:90px;background:#fff8f4}
 .back{width:54px;height:52px;border:1px solid #e2cbc6;background:#fff8f0;border-radius:999px;color:#886975;font-size:24px}
 .steps{display:flex;gap:5px;align-items:center;flex:1;justify-content:center}
@@ -94,7 +96,19 @@ button:disabled{cursor:default;opacity:.45}
 @keyframes meet-him{0%{left:-35%}55%{left:calc(50% - min(240px,42%) + 4px)}73%{left:calc(50% - min(240px,42%) + 15px)}85%,100%{left:calc(50% - min(240px,42%) + 4px)}}
 @keyframes meet-her{0%{right:-35%}55%{right:calc(50% - min(240px,42%) + 4px)}73%{right:calc(50% - min(240px,42%) + 15px)}85%,100%{right:calc(50% - min(240px,42%) + 4px)}}
 @keyframes tiny-heart{0%{transform:translateX(-50%) translateY(18px) scale(0);opacity:0}60%{transform:translateX(-50%) translateY(-8px) scale(1.1);opacity:1}100%{transform:translateX(-50%) translateY(-3px) scale(.8);opacity:.8}}
-@keyframes museum-stroll{0%{transform:translateX(0)}30%{transform:translateX(35px) translateY(-3px)}65%{transform:translateX(135px) translateY(0)}100%{transform:translateX(180px)}}
+/* The duo walks right to advance and visibly retraces its steps to go back. */
+@keyframes museum-stroll-forward{
+  0%{transform:translateX(0)}
+  30%{transform:translateX(35px) translateY(-3px)}
+  65%{transform:translateX(80px)}
+  100%{transform:translateX(110px)}
+}
+@keyframes museum-stroll-back{
+  0%{transform:translateX(110px)}
+  30%{transform:translateX(80px) translateY(-3px)}
+  65%{transform:translateX(35px)}
+  100%{transform:translateX(0)}
+}
 @media(max-width:520px){
   .view{min-height:calc(100dvh - 20px);border-radius:25px}
   .envelope{width:92%}
