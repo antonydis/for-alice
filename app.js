@@ -276,7 +276,7 @@ function updateGallery(){
     painting.setAttribute('aria-label',descriptions[current]);
     count.textContent=String(current+1).padStart(2,'0')+' / '+String(memories.length).padStart(2,'0');
     steps.innerHTML=memories.map((_,i)=>'<span class="step'+(i===current?' current':'')+'"></span>').join('');
-    backButton.disabled=current===0;
+    backButton.disabled=false; // From the first painting, return to the diary's opening card.
     nextButton.innerHTML=current===memories.length-1
       ? 'One more thing <span aria-hidden="true">→</span>'
       : 'Keep walking <span aria-hidden="true">→</span>';
@@ -298,7 +298,7 @@ async function turn(nextIndex){
     gallery.classList.remove('changing');
     busy=false;
     nextButton.disabled=false;
-    backButton.disabled=current<=0;
+    backButton.disabled=current===-1;
   }
 }
 async function begin(){
@@ -317,6 +317,25 @@ async function begin(){
   updateGallery();
   busy=false;
 }
+// Home always replays the letter and its first meeting, not just the gallery.
+function startOver(){
+  if(busy)return;
+  current=-1;
+  gallery.classList.remove('changing');
+  views.intro.classList.remove('departing');
+  const envelope=document.getElementById('envelope');
+  envelope.classList.remove('opening');
+  const beginButton=document.getElementById('begin');
+  beginButton.disabled=false;
+  updateGallery();
+  show('intro');
+}
+function returnFromEnding(){
+  if(busy)return;
+  current=memories.length-1;
+  updateGallery();
+  show('gallery');
+}
 document.getElementById('meeting-him').innerHTML='<img src="./assets/capy-antony.webp" alt="" draggable="false">';
 document.getElementById('meeting-her').innerHTML='<img src="./assets/capy-alice.webp" alt="" draggable="false">';
 document.getElementById('walk-duo').innerHTML='<div class="walking-sprite" aria-hidden="true"></div>';
@@ -329,10 +348,18 @@ endingImage.onload = () => { endingContainer.replaceChildren(endingImage); };
 endingImage.onerror = () => { endingContainer.innerHTML = landscape(); };
 endingImage.src = './assets/ending-option-2.webp';
 document.getElementById('begin').addEventListener('click',begin);
+document.getElementById('gallery-home').addEventListener('click',startOver);
+document.getElementById('ending-home').addEventListener('click',startOver);
+document.getElementById('ending-back').addEventListener('click',returnFromEnding);
 nextButton.addEventListener('click',()=>turn(current+1));
 backButton.addEventListener('click',()=>turn(current-1));
 document.addEventListener('keydown',e=>{
-  if(views.gallery.classList.contains('hidden')||busy)return;
+  if(busy)return;
+  if(!views.ending.classList.contains('hidden') && e.key==='ArrowLeft'){
+    returnFromEnding();
+    return;
+  }
+  if(views.gallery.classList.contains('hidden'))return;
   if(e.key==='ArrowRight')turn(current+1);
   if(e.key==='ArrowLeft')turn(current-1);
 });
