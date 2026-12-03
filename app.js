@@ -286,16 +286,21 @@ function updateGallery(){
 async function turn(nextIndex){
   if(busy || nextIndex < -1 || nextIndex > memories.length || nextIndex === current)return;
   if(nextIndex === memories.length){show('ending');return;}
+  const walkingBack = nextIndex < current;
   busy=true;
   nextButton.disabled=true;
   backButton.disabled=true;
   try{
+    // Set direction before the walking animation begins. The same sprite faces
+    // the opposite way when stepping back through the gallery.
+    gallery.classList.toggle('walking-back',walkingBack);
+    gallery.classList.toggle('walking-forward',!walkingBack);
     if(!reduced){gallery.classList.add('changing');await pause(500);}
     current=nextIndex;
     updateGallery();
     if(!reduced)await pause(280);
   } finally {
-    gallery.classList.remove('changing');
+    gallery.classList.remove('changing','walking-back','walking-forward');
     busy=false;
     nextButton.disabled=false;
     backButton.disabled=current===-1;
